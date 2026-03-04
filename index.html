@@ -1,65 +1,481 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>WiFi Manager - Vimal</title>
+<title>Study Material</title>
 
-    <link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+}
+
+/* screens */
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.active{
+display:flex;
+}
+
+/* PDF */
+
+#pdf{
+background:#525659;
+color:white;
+}
+
+.paper{
+width:260px;
+height:360px;
+background:white;
+color:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+cursor:pointer;
+border-radius:6px;
+box-shadow:0 30px 60px rgba(0,0,0,0.5);
+}
+
+/* loading */
+
+#loading{
+background:white;
+}
+
+.bar{
+width:220px;
+height:8px;
+background:#ddd;
+margin-top:15px;
+border-radius:10px;
+overflow:hidden;
+}
+
+.progress{
+height:100%;
+background:#3b82f6;
+animation:load 3s forwards;
+}
+
+@keyframes load{
+from{width:0}
+to{width:100%}
+}
+
+/* form */
+
+#form{
+background:linear-gradient(135deg,#2563eb,#06b6d4);
+}
+
+.form-box{
+background:white;
+padding:30px;
+border-radius:15px;
+width:90%;
+max-width:320px;
+text-align:center;
+}
+
+.form-box input{
+width:100%;
+padding:12px;
+margin-top:15px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.form-box button{
+width:100%;
+padding:12px;
+margin-top:15px;
+border:none;
+border-radius:8px;
+background:#2563eb;
+color:white;
+}
+
+/* quotes */
+
+#quotes{
+background:white;
+font-size:22px;
+font-weight:600;
+}
+
+/* HOLI */
+
+#holi{
+background:black;
+color:white;
+overflow:hidden;
+position:relative;
+}
+
+/* gulal clouds */
+
+.gulal{
+position:absolute;
+width:120px;
+height:120px;
+border-radius:50%;
+filter:blur(45px);
+opacity:0.9;
+animation:spread 8s linear forwards;
+}
+
+@keyframes spread{
+
+0%{
+transform:scale(0.3);
+opacity:0.9;
+}
+
+50%{
+transform:scale(3);
+opacity:0.7;
+}
+
+100%{
+transform:scale(6);
+opacity:0;
+}
+
+}
+
+/* splash explosion */
+
+.splash{
+
+position:absolute;
+
+width:20px;
+height:20px;
+
+border-radius:50%;
+
+pointer-events:none;
+
+animation:splash 1.5s ease-out forwards;
+
+}
+
+@keyframes splash{
+
+0%{
+transform:scale(1);
+opacity:1;
+}
+
+70%{
+transform:scale(8);
+}
+
+100%{
+transform:scale(12);
+opacity:0;
+}
+
+}
+
+/* card */
+
+.holi-card{
+
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(20px);
+
+border-radius:20px;
+
+padding:25px;
+
+width:90%;
+max-width:400px;
+
+text-align:center;
+
+border:2px solid rgba(255,255,255,0.2);
+
+z-index:2;
+
+}
+
+.holi-title{
+font-size:36px;
+font-weight:900;
+}
+
+.holi-msg{
+margin-top:15px;
+line-height:1.6;
+}
+
+</style>
 </head>
-
 <body>
 
-    <canvas id="matrix"></canvas>
 
-    <div class="container">
+<!-- PDF -->
 
-        <h2>WiFi Manager</h2>
+<div id="pdf" class="screen active">
 
-        <button onclick="scan()">Refresh WiFi</button>
+<div class="paper" onclick="openPDF()">
 
-        <select id="wifi"></select>
+<h3>Computer Notes</h3>
+<p>Click to open</p>
 
-        <div id="signalBar"></div>
+</div>
 
-
-        <div class="password-container">
-
-            <input type="password" id="password" placeholder="Enter Password">
-
-            <span onclick="togglePassword()" class="eye">
-
-                👁
-
-            </span>
-
-        </div>
+</div>
 
 
-        <button onclick="connect()">Connect</button>
+<!-- loading -->
 
-        <div class="loader" id="loader">
+<div id="loading" class="screen">
 
-            Connecting...
+Opening PDF...
 
-        </div>
+<div class="bar">
+<div class="progress"></div>
+</div>
 
-        <div id="status"></div>
-
-        <textarea id="passwordList" placeholder="Enter passwords (one per line)"></textarea>
-
-        <button onclick="tryPasswords()">Auto Check</button>
-
-        <h3>History</h3>
-
-        <ul id="history"></ul>
-
-    </div>
+</div>
 
 
-    <script src="script.js"></script>
+<!-- form -->
+
+<div id="form" class="screen">
+
+<div class="form-box">
+
+Enter Subject
+
+<input>
+
+<button onclick="startProcess()">
+
+Download
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- quotes -->
+
+<div id="quotes" class="screen">
+
+<div id="quoteText"></div>
+
+</div>
+
+
+<!-- holi -->
+
+<div id="holi" class="screen">
+
+<div class="holi-card">
+
+<div class="holi-title">
+
+Happy Holi 🎉  
+Manyata Ma'am
+
+</div>
+
+<div class="holi-msg" id="msg"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function show(id){
+
+document.querySelectorAll(".screen")
+.forEach(s=>s.classList.remove("active"));
+
+document.getElementById(id)
+.classList.add("active");
+
+}
+
+function openPDF(){
+
+show("loading");
+
+setTimeout(()=>{
+
+show("form");
+
+},3000);
+
+}
+
+const quotes=[
+
+"Preparing notes...",
+"Checking content...",
+"Almost done..."
+
+];
+
+function startProcess(){
+
+show("quotes");
+
+let i=0;
+
+let interval=setInterval(()=>{
+
+quoteText.innerText=quotes[i];
+
+i++;
+
+if(i==quotes.length){
+
+clearInterval(interval);
+
+setTimeout(showHoli,1500);
+
+}
+
+},1200);
+
+}
+
+const text=
+
+`मेरी तरफ से आपको और आपके पूरे परिवार को होली की हार्दिक शुभकामनाएं।
+
+ईश्वर करे आपके जीवन में हमेशा खुशियों के रंग भरे रहें और आप हमेशा आगे बढ़ते रहें।
+
+और हाँ मैम, मुझे भूलिएगा मत 😊`;
+
+function showHoli(){
+
+show("holi");
+
+typeText();
+
+startGulal();
+
+colorExplosion(window.innerWidth/2,window.innerHeight/2);
+
+}
+
+/* typing */
+
+function typeText(){
+
+let i=0;
+
+function typing(){
+
+if(i<text.length){
+
+msg.innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typing,35);
+
+}
+
+}
+
+typing();
+
+}
+
+/* gulal background */
+
+function startGulal(){
+
+setInterval(()=>{
+
+let g=document.createElement("div");
+
+g.className="gulal";
+
+g.style.background=
+`hsl(${Math.random()*360},100%,50%)`;
+
+g.style.left=Math.random()*100+"%";
+g.style.top=Math.random()*100+"%";
+
+document.body.appendChild(g);
+
+setTimeout(()=>{
+g.remove();
+},8000);
+
+},200);
+
+}
+
+/* explosion */
+
+function colorExplosion(x,y){
+
+for(let i=0;i<40;i++){
+
+let splash=document.createElement("div");
+
+splash.className="splash";
+
+splash.style.background=
+`hsl(${Math.random()*360},100%,50%)`;
+
+splash.style.left=x+"px";
+splash.style.top=y+"px";
+
+document.body.appendChild(splash);
+
+setTimeout(()=>{
+splash.remove();
+},1500);
+
+}
+
+}
+
+/* click splash */
+
+document.addEventListener("click",function(e){
+
+colorExplosion(e.clientX,e.clientY);
+
+});
+
+</script>
 
 </body>
-
 </html>
